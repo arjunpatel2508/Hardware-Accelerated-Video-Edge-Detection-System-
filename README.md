@@ -1,9 +1,8 @@
 # 🚀 ZCU106 Memory-to-Memory Hardware Video Processing Pipeline
 
-![Platform](https://shields.io)
-![Tools](https://shields.io)
-![Language](https://shields.io)
-![Interface](https://shields.io)
+| **Target Hardware** | **Design Suite** | **Languages** | **Bus Architecture** |
+| :--- | :--- | :--- | :--- |
+| Xilinx ZCU106 (Zynq UltraScale+) | Vivado & Vitis HLS 2025.2 | C / C++ / Verilog | AXI4-Stream & AXI DMA |
 
 A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline implemented on the **AMD/Xilinx Zynq UltraScale+ MPSoC (ZCU106)**. Video frames are decoded in DDR memory by the ARM Cortex-A53 Processing System (PS), streamed via **AXI DMA** into a custom **Vitis HLS** hardware accelerator in Programmable Logic (PL), and written back to memory with zero intermediate disk I/O.
 
@@ -23,11 +22,10 @@ A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline
 
 ## 🎥 Demo Results
 
-### 1. Original Input (`Original_Video1.mp4`)
-https://github.com
-
-### 2. FPGA Hardware Sobel Output (`Output1.mp4`)
-https://github.com
+| Stage | Video File | Description |
+| :--- | :--- | :--- |
+| **1. Original Input** | [`assets/Original_Video1.mp4`](assets/Original_Video1.mp4) | Raw input video stream decoded into DDR4 memory |
+| **2. Hardware Output** | [`assets/Output1.mp4`](assets/Output1.mp4) | Real-time Sobel edge-detected output processed by FPGA fabric |
 
 ---
 
