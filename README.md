@@ -20,6 +20,22 @@ A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline
 
 ---
 
+## ⚡ FPGA Synthesis & Resource Utilization
+
+Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HLS 2025.2:
+
+| Metric / Resource | Used | Available | Utilization / Status |
+| :--- | :--- | :--- | :--- |
+| **Clock Period (`ap_clk`)** | **6.792 ns** (~147.2 MHz max) | 10.00 ns (100 MHz target) | Timing Met (`2.70 ns` uncertainty) ✅ |
+| **Loop Architecture** | Pipelined (`loop pipeline stp`) | Dynamic frame dimensions | Streaming (`AXI4-Stream` + `AXI4-Lite` CTRL) |
+| **BRAM_18K** | **2** | 624 | **0.32%** (Line buffers) |
+| **DSP** | **4** | 1,728 | **0.23%** |
+| **Flip-Flops (FF)** | **648** | 460,800 | **0.14%** |
+| **Look-Up Tables (LUT)** | **1,540** | 230,400 | **0.67%** |
+| **URAM** | **0** | 96 | **0.00%** |
+
+---
+
 ## 🎥 Demo Results
 
 | Stage | Video File | Description |
