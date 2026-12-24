@@ -23,11 +23,11 @@ A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline
 
 ## 🎥 Demo Results
 
-| Original Input (`Original_Video1.mp4`) | FPGA Hardware Output (`Output1.mp4`) |
-| :---: | :---: |
-| <video src="assets/Original_Video1.mp4" width="400" controls></video> | <video src="assets/Output1.mp4" width="400" controls></video> |
+### 1. Original Input (`Original_Video1.mp4`)
+https://github.com
 
-*(If videos do not auto-render in your browser, download them directly from the [`assets/`](assets/) folder.)*
+### 2. FPGA Hardware Sobel Output (`Output1.mp4`)
+https://github.com
 
 ---
 
