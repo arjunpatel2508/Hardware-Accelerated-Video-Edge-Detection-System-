@@ -23,10 +23,10 @@ graph LR
     C -->|HP0_FPD<br/>S2MM DMA| E[DDR4 Output Buffer]
 ```
 
-* **`▸` Stage 1 — PS Video Decoding (`ARM Cortex-A53`):** Bare-metal C firmware (`main.c`) parses MP4/H.264 streams in memory using `minimp4` and `h264bsd` decoders.
-* **`▸` Stage 2 — MM2S DMA Transfer (`AXI DMA`):** Decoded raw frames are pushed from DDR4 memory over the High-Performance (`HP0_FPD`) port into an `AXI4-Stream`.
-* **`▸` Stage 3 — Hardware Acceleration (`sobel_edge_0` IP):** Custom HLS kernel utilizes on-chip BRAM line buffers to compute 3×3 horizontal ($G_x$) and vertical ($G_y$) Sobel gradients in a pipelined streaming loop.
-* **`▸` Stage 4 — S2MM DMA Transfer (`AXI DMA`):** Processed edge-detected frames stream back into DDR4 memory for verification and output packaging.
+* **Stage 1 — PS Video Decoding (`ARM Cortex-A53`):** Bare-metal C firmware (`main.c`) parses MP4/H.264 streams in memory using `minimp4` and `h264bsd` decoders.
+* **Stage 2 — MM2S DMA Transfer (`AXI DMA`):** Decoded raw frames are pushed from DDR4 memory over the High-Performance (`HP0_FPD`) port into an `AXI4-Stream`.
+* **Stage 3 — Hardware Acceleration (`sobel_edge_0` IP):** Custom HLS kernel utilizes on-chip BRAM line buffers to compute 3×3 horizontal ($G_x$) and vertical ($G_y$) Sobel gradients in a pipelined streaming loop.
+* **Stage 4 — S2MM DMA Transfer (`AXI DMA`):** Processed edge-detected frames stream back into DDR4 memory for verification and output packaging.
 
 ---
 
@@ -57,19 +57,19 @@ Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HL
 
 ## ◈ 4. Repository Structure
 
-* **`▪` `hls/`** — Vitis HLS C++ source (`sobel.cpp`), configuration (`hls_config.cfg`), and synthesis timing/resource reports (`sobel_edge_csynth.rpt`).
-* **`▪` `vivado/`** — Block design Tcl script (`design_1.tcl`), top-level HDL wrapper (`design_1_wrapper.v`), hardware handoff platform (`design_123_wrapper.xsa`), and compiled FPGA bitstream (`design_123_wrapper.bit`).
-* **`▪` `software/`** — Standalone bare-metal C application (`main.c`), linker script (`lscript.ld`), and embedded H.264/MP4 decoders running on `psu_cortexa53_0`.
-* **`▪` `assets/`** — Vivado block design diagram, GIF previews, and input/output demo videos.
+* **`hls/`** — Vitis HLS C++ source (`sobel.cpp`), configuration (`hls_config.cfg`), and synthesis timing/resource reports (`sobel_edge_csynth.rpt`).
+* **`vivado/`** — Block design Tcl script (`design_1.tcl`), top-level HDL wrapper (`design_1_wrapper.v`), hardware handoff platform (`design_123_wrapper.xsa`), and compiled FPGA bitstream (`design_123_wrapper.bit`).
+* **`software/`** — Standalone bare-metal C application (`main.c`), linker script (`lscript.ld`), and embedded H.264/MP4 decoders running on `psu_cortexa53_0`.
+* **`assets/`** — Vivado block design diagram, GIF previews, and input/output demo videos.
 
 ---
 
 ## ◈ 5. Hardware & Software Stack
 
-* **`▪` Target Board:** Xilinx Zynq UltraScale+ ZCU106 Evaluation Kit
-* **`▪` Design Suite:** AMD Vivado & Vitis Unified IDE (2025.2)
-* **`▪` PS Configuration:** Standalone Bare-Metal on ARM Cortex-A53 (`psu_cortexa53_0`)
-* **`▪` Key IPs Used:** `zynq_ultra_ps_e`, `axi_dma`, `axi_smc` (SmartConnect), `sobel_edge` (Custom HLS IP)
+* **Target Board:** Xilinx Zynq UltraScale+ ZCU106 Evaluation Kit
+* **Design Suite:** AMD Vivado & Vitis Unified IDE (2025.2)
+* **PS Configuration:** Standalone Bare-Metal on ARM Cortex-A53 (`psu_cortexa53_0`)
+* **Key IPs Used:** `zynq_ultra_ps_e`, `axi_dma`, `axi_smc` (SmartConnect), `sobel_edge` (Custom HLS IP)
 
 ---
 
