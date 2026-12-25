@@ -1,4 +1,4 @@
-# ZCU106 Memory-to-Memory Hardware Video Processing Pipeline
+# Hardware-Accelerated Video Edge Detection System 
 
 | **Target Hardware** | **Design Suite** | **Languages** | **Bus Architecture** |
 | :--- | :--- | :--- | :--- |
