@@ -1,14 +1,14 @@
-# 🚀 ZCU106 Memory-to-Memory Hardware Video Processing Pipeline
+# ZCU106 Memory-to-Memory Hardware Video Processing Pipeline
 
 | **Target Hardware** | **Design Suite** | **Languages** | **Bus Architecture** |
 | :--- | :--- | :--- | :--- |
 | Xilinx ZCU106 (Zynq UltraScale+) | Vivado & Vitis HLS 2025.2 | C / C++ / Verilog | AXI4-Stream & AXI DMA |
 
-A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline implemented on the **AMD/Xilinx Zynq UltraScale+ MPSoC (ZCU106)**. Video frames are decoded in DDR memory by the ARM Cortex-A53 Processing System (PS), streamed via **AXI DMA** into a custom **Vitis HLS** hardware accelerator in Programmable Logic (PL), and written back to memory with zero intermediate disk I/O.
+A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline implemented on the **AMD/Xilinx Zynq UltraScale+ MPSoC (ZCU106)**. Video frames are decoded in DDR4 memory by the ARM Cortex-A53 Processing System (PS), streamed via **AXI DMA** into a custom **Vitis HLS** hardware accelerator in Programmable Logic (PL), and written back to memory with zero intermediate disk I/O.
 
 ---
 
-## 🏗️ System Architecture
+## 1. System Architecture
 
 ![Vivado Block Design](assets/block_diagram.png)
 
@@ -20,13 +20,13 @@ A real-time, memory-to-memory **Sobel Edge Detection** video processing pipeline
 
 ---
 
-## ⚡ FPGA Synthesis & Resource Utilization
+## 2. FPGA Synthesis & Resource Utilization
 
 Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HLS 2025.2:
 
 | Metric / Resource | Used | Available | Utilization / Status |
 | :--- | :--- | :--- | :--- |
-| **Clock Period (`ap_clk`)** | **6.792 ns** (~147.2 MHz max) | 10.00 ns (100 MHz target) | Timing Met (`2.70 ns` uncertainty) ✅ |
+| **Clock Period (`ap_clk`)** | **6.792 ns** (~147.2 MHz max) | 10.00 ns (100 MHz target) | **Timing Met** (`2.70 ns` uncertainty) |
 | **Loop Architecture** | Pipelined (`loop pipeline stp`) | Dynamic frame dimensions | Streaming (`AXI4-Stream` + `AXI4-Lite` CTRL) |
 | **BRAM_18K** | **2** | 624 | **0.32%** (Line buffers) |
 | **DSP** | **4** | 1,728 | **0.23%** |
@@ -36,27 +36,25 @@ Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HL
 
 ---
 
-## 🎥 Demo Results
+## 3. Demo Results
 
 | Original Input (`Original_Video1.mp4`) | FPGA Sobel Output (`Output1.mp4`) |
 | :---: | :---: |
 | ![Original Input Video](assets/demo_input.gif) | ![FPGA Sobel Edge Output](assets/demo_output.gif) |
 | **Full MP4:** [`assets/Original_Video1.mp4`](assets/Original_Video1.mp4) | **Full MP4:** [`assets/Output1.mp4`](assets/Output1.mp4) |
 
-
-
 ---
 
-## 📂 Repository Structure
+## 4. Repository Structure
 
 * **`hls/`** — Vitis HLS C++ source (`sobel.cpp`), configuration (`hls_config.cfg`), and synthesis timing/resource reports (`sobel_edge_csynth.rpt`).
-* **`vivado/`** — Top-level HDL wrapper (`design_1_wrapper.v`), hardware handoff platform (`design_123_wrapper.xsa`), and compiled FPGA bitstream (`design_123_wrapper.bit`).
+* **`vivado/`** — Block design Tcl script (`design_1.tcl`), top-level HDL wrapper (`design_1_wrapper.v`), hardware handoff platform (`design_123_wrapper.xsa`), and compiled FPGA bitstream (`design_123_wrapper.bit`).
 * **`software/`** — Standalone bare-metal C application (`main.c`), linker script (`lscript.ld`), and embedded H.264/MP4 decoders running on `psu_cortexa53_0`.
-* **`assets/`** — Vivado block design diagram and input/output demo videos.
+* **`assets/`** — Vivado block design diagram, GIF previews, and input/output demo videos.
 
 ---
 
-## 🛠️ Hardware & Software Stack
+## 5. Hardware & Software Stack
 
 * **Target Board:** Xilinx Zynq UltraScale+ ZCU106 Evaluation Kit
 * **Design Suite:** AMD Vivado & Vitis Unified IDE (2025.2)
@@ -65,8 +63,8 @@ Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HL
 
 ---
 
-## 🚀 How to Reproduce
+## 6. How to Reproduce
 
 1. **Synthesize the HLS IP:** Open `hls/sobel.cpp` in Vitis HLS with `hls_config.cfg` and export the RTL IP (`xilinx_com_hls_sobel_edge_1_0`).
-2. **Build Hardware:** Load `vivado/design_123_wrapper.xsa` in Vitis Unified IDE (or recreate the block design using the diagram in `assets/block_diagram.png`).
+2. **Build Hardware:** Source `vivado/design_1.tcl` in Vivado (or load `vivado/design_123_wrapper.xsa` directly in Vitis Unified IDE).
 3. **Compile & Run Firmware:** Create a standalone application targeting `psu_cortexa53_0`, import the files from `software/`, program the FPGA with `design_123_wrapper.bit`, and run `edge_app.elf`.
