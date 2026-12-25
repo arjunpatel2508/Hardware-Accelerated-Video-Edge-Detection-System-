@@ -38,12 +38,11 @@ Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HL
 
 ## 🎥 Demo Results
 
-![FPGA Sobel Edge Output Preview](assets/demo_output.gif)
+| Original Input (`Original_Video1.mp4`) | FPGA Sobel Output (`Output1.mp4`) |
+| :---: | :---: |
+| ![Original Input Video](assets/demo_input.gif) | ![FPGA Sobel Edge Output](assets/demo_output.gif) |
+| **Full MP4:** [`assets/Original_Video1.mp4`](assets/Original_Video1.mp4) | **Full MP4:** [`assets/Output1.mp4`](assets/Output1.mp4) |
 
-| Stage | Video File | Description |
-| :--- | :--- | :--- |
-| **1. Original Input** | [`assets/Original_Video1.mp4`](assets/Original_Video1.mp4) | Raw input video stream decoded into DDR4 memory |
-| **2. Hardware Output** | [`assets/Output1.mp4`](assets/Output1.mp4) | Real-time Sobel edge-detected output processed by FPGA fabric |
 
 
 ---
