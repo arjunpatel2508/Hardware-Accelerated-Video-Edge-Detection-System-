@@ -11,6 +11,7 @@
 ## ◈ 1. System Architecture
 
 ![Vivado Block Design](assets/block_diagram.png)
+> **Deep Dive:** For cache coherency details, BRAM line-buffer microarchitecture, and the AXI4-Lite register map, see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ### Hardware Dataflow Pipeline
 
@@ -57,6 +58,7 @@ Synthesized for **Xilinx Zynq UltraScale+ (`xczu7ev-ffvc1156-2-e`)** in Vitis HL
 
 ## ◈ 4. Repository Structure
 
+* **`docs/`** — Technical architecture specification (`ARCHITECTURE.md`), cache coherency notes, and AXI4-Lite register map.
 * **`hls/`** — Vitis HLS C++ source (`sobel.cpp`), configuration (`hls_config.cfg`), and synthesis timing/resource reports (`sobel_edge_csynth.rpt`).
 * **`vivado/`** — Block design Tcl script (`design_1.tcl`), top-level HDL wrapper (`design_1_wrapper.v`), hardware handoff platform (`design_123_wrapper.xsa`), and compiled FPGA bitstream (`design_123_wrapper.bit`).
 * **`software/`** — Standalone bare-metal C application (`main.c`), linker script (`lscript.ld`), and embedded H.264/MP4 decoders running on `psu_cortexa53_0`.
